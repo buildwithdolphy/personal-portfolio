@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dolphy's personal portfolio — first-year student at Newton School of Technology, Rishihood University.">
+  <title>Dolphy | Personal Portfolio</title>
+
+  <!-- Google Fonts: Space Grotesk, DM Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"DM Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#07070e',
+            surface: '#11111e',
+            surfaceHover: '#171728',
+            accentPurple: '#a78bfa',
+            accentCyan: '#67e8f9',
+          },
+          animation: {
+            'blob': 'blob 12s infinite alternate',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            blob: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '50%': { transform: 'translate(25px, -20px) scale(1.06)' },
+              '100%': { transform: 'translate(-20px, 15px) scale(0.96)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Base & Interactive Effects */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #07070e;
+      color: #f5f3ff;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Dot Grid Background */
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(167, 139, 250, 0.11) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Mouse-Tracking Radial Spotlight Card */
+    .spotlight-card {
+      position: relative;
+      background: rgba(17, 17, 30, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(
+        520px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+        rgba(167, 139, 250, 0.25),
+        rgba(103, 232, 249, 0.12) 40%,
+        transparent 75%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .spotlight-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        450px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+        rgba(167, 139, 250, 0.08),
+        transparent 70%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .spotlight-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(167, 139, 250, 0.35);
+      box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.7), 0 0 25px -10px rgba(167, 139, 250, 0.2);
+    }
+
+    .spotlight-card:hover::before,
+    .spotlight-card:hover::after {
+      opacity: 1;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Active Navigation Indicator */
+    .nav-link.active {
+      color: #67e8f9;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07070e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f1f35;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a78bfa;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-accentPurple/30 selection:text-white">
+
+  <!-- Ambient Fixed Background Mesh & Grid -->
+  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+    <div class="absolute inset-0 bg-grid-pattern opacity-60"></div>
+    <div class="absolute -top-32 right-[8%] w-[28rem] h-[28rem] rounded-full bg-accentPurple/15 blur-[120px] animate-blob"></div>
+    <div class="absolute top-[42%] -left-32 w-[26rem] h-[26rem] rounded-full bg-accentCyan/10 blur-[120px] animate-blob" style="animation-delay: 4s;"></div>
+    <div class="absolute bottom-0 right-[18%] w-[24rem] h-[24rem] rounded-full bg-accentPurple/10 blur-[110px] animate-blob" style="animation-delay: 8s;"></div>
+  </div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-accentPurple via-accentCyan to-accentPurple z-50 transition-all duration-150" style="width: 0%;"></div>
+
+  <!-- Sticky Navigation Bar -->
+  <nav class="sticky top-0 z-40 bg-obsidian/80 backdrop-blur-xl border-b border-white/[0.08]">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-18 py-4 flex items-center justify-between">
+      <a href="#home" class="font-display text-2xl font-bold tracking-tight text-accentPurple hover:text-accentCyan transition-colors">
+        dolphy<span class="text-accentCyan">.</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-[#aaa8c0]">
+        <a href="#about" class="nav-link hover:text-accentCyan transition-colors py-1">About</a>
+        <a href="#skills" class="nav-link hover:text-accentCyan transition-colors py-1">Skills</a>
+        <a href="#projects" class="nav-link hover:text-accentCyan transition-colors py-1">Projects</a>
+        <a href="#experience" class="nav-link hover:text-accentCyan transition-colors py-1">Experience</a>
+        <a href="#interests" class="nav-link hover:text-accentCyan transition-colors py-1">Interests</a>
+        <a href="#contact" class="nav-link px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 text-white hover:border-accentPurple/50 hover:bg-accentPurple/10 transition-all">
+          Contact
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-[#f5f3ff] hover:border-accentPurple/50 transition-colors">
+        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/[0.08] bg-obsidian/95 backdrop-blur-2xl px-5 py-4">
+      <div class="flex flex-col space-y-2 text-sm font-medium text-[#aaa8c0]">
+        <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/[0.05] hover:text-accentCyan transition-colors">About</a>
+        <a href="#skills" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/[0.05] hover:text-accentCyan transition-colors">Skills</a>
+        <a href="#projects" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/[0.05] hover:text-accentCyan transition-colors">Projects</a>
+        <a href="#experience" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/[0.05] hover:text-accentCyan transition-colors">Experience</a>
+        <a href="#interests" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/[0.05] hover:text-accentCyan transition-colors">Interests</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-gradient-to-r from-accentPurple/20 to-accentCyan/20 text-white border border-white/10">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="home" class="relative min-h-[86vh] flex items-center py-20 sm:py-28">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 w-full">
+      <div class="max-w-3xl">
+        <!-- Eyebrow Badge -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 mb-7 reveal">
+          <span class="w-2 h-2 rounded-full bg-accentCyan animate-pulse"></span>
+          <span class="font-mono text-xs font-semibold tracking-[0.2em] uppercase text-accentCyan">
+            Student · Creator · Explorer
+          </span>
+        </div>
+
+        <!-- Main Heading -->
+        <h1 class="font-display text-5xl sm:text-7xl lg:text-[5.5rem] font-bold tracking-tight leading-[1.04] mb-7 reveal" style="transition-delay: 80ms;">
+          Hey, I'm <span class="bg-gradient-to-r from-accentPurple via-[#c4b5fd] to-accentCyan bg-clip-text text-transparent">Dolphy.</span>
+        </h1>
+
+        <!-- Hero Description -->
+        <p class="text-[#aaa8c0] text-lg sm:text-xl leading-relaxed max-w-2xl reveal" style="transition-delay: 160ms;">
+          A first-year student at Newton School of Technology, Rishihood University,
+          exploring the world of technology, creativity and everything in between.
+          I'm especially interested in web development and love turning ideas into
+          things people can interact with.
+        </p>
+
+        <!-- Primary & Secondary CTA Buttons -->
+        <div class="flex flex-wrap items-center gap-4 mt-10 reveal" style="transition-delay: 240ms;">
+          <a href="#projects" class="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base bg-gradient-to-r from-accentPurple to-accentCyan text-[#0b0b14] shadow-lg shadow-accentPurple/20 hover:shadow-accentCyan/25 hover:-translate-y-0.5 transition-all duration-200">
+            <span>Explore my work</span>
+            <span class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+          </a>
+          <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base bg-white/[0.04] border border-white/15 text-[#f5f3ff] hover:bg-white/[0.08] hover:border-accentPurple/50 hover:-translate-y-0.5 transition-all duration-200">
+            Let's connect
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="space-y-8 sm:space-y-12">
+
+    <!-- 01 / About Me -->
+    <section id="about" class="py-16 sm:py-24 scroll-mt-16">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="reveal">
+          <div class="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-accentCyan mb-2.5">
+            01 / About me
+          </div>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-5">
+            A little about myself.
+          </h2>
+          <p class="text-[#aaa8c0] text-base sm:text-lg leading-relaxed max-w-2xl">
+            I'm a curious learner who enjoys exploring new things, meeting people
+            and learning by doing. As a first-year student, I'm building my
+            foundation in technology while discovering where my creativity can
+            take me.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-10">
+          <!-- Card 1: Education -->
+          <article class="spotlight-card rounded-2xl p-6 sm:p-7 reveal" style="transition-delay: 60ms;">
+            <div class="flex items-center gap-3 mb-3.5">
+              <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-accentPurple/15 border border-accentPurple/25 text-xl">🎓</span>
+              <h3 class="font-display text-xl font-semibold text-white">Education</h3>
+            </div>
+            <p class="text-[#aaa8c0] text-[0.96rem] leading-relaxed">
+              <strong class="text-white font-semibold">Newton School of Technology</strong><br>
+              Rishihood University<br>
+              <span class="inline-block mt-1.5 text-sm text-accentCyan/90 font-medium">First-year student · Expected graduation: 2030</span>
+            </p>
+          </article>
+
+          <!-- Card 2: What I enjoy -->
+          <article class="spotlight-card rounded-2xl p-6 sm:p-7 reveal" style="transition-delay: 120ms;">
+            <div class="flex items-center gap-3 mb-3.5">
+              <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-accentCyan/15 border border-accentCyan/25 text-xl">💡</span>
+              <h3 class="font-display text-xl font-semibold text-white">What I enjoy</h3>
+            </div>
+            <p class="text-[#aaa8c0] text-[0.96rem] leading-relaxed">
+              Learning new skills, experimenting with ideas, exploring
+              technology and working on things that challenge me.
+            </p>
+          </article>
+
+          <!-- Card 3: Teamwork -->
+          <article class="spotlight-card rounded-2xl p-6 sm:p-7 reveal" style="transition-delay: 180ms;">
+            <div class="flex items-center gap-3 mb-3.5">
+              <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-accentPurple/15 border border-accentPurple/25 text-xl">🤝</span>
+              <h3 class="font-display text-xl font-semibold text-white">Teamwork</h3>
+            </div>
+            <p class="text-[#aaa8c0] text-[0.96rem] leading-relaxed">
+              I love working with a team, collaborating, exchanging ideas
+              and exploring possibilities together. I believe some of the
+              best ideas come from learning from each other.
+            </p>
+          </article>
+
+          <!-- Card 4: My approach -->
+          <article class="spotlight-card rounded-2xl p-6 sm:p-7 reveal" style="transition-delay: 240ms;">
+            <div class="flex items-center gap-3 mb-3.5">
+              <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-accentCyan/15 border border-accentCyan/25 text-xl">🌱</span>
+              <h3 class="font-display text-xl font-semibold text-white">My approach</h3>
+            </div>
+            <p class="text-[#aaa8c0] text-[0.96rem] leading-relaxed">
+              I'm still learning, experimenting and figuring things out.
+              I enjoy the process of improving a little with every experience.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / Skills -->
+    <section id="skills" class="py-16 sm:py-24 scroll-mt-16">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="reveal">
+          <div class="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-accentCyan mb-2.5">
+            02 / Skills
+          </div>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-5">
+            Things I'm learning.
+          </h2>
+          <p class="text-[#aaa8c0] text-base sm:text-lg leading-relaxed max-w-2xl">
+            I'm currently building my technical foundation and developing
+            creative and communication skills alongside it.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-10">
+          <!-- Technical Skills -->
+          <article class="spotlight-card rounded-2xl p-6 sm:p-7 reveal" style="transition-delay: 80ms;">
+            <div class="flex items-center gap-3 mb-3.5">
+              <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-accentPurple/15 border border-accentPurple/25 text-xl">💻</span>
+              <h3 class="font-display text-xl font-semibold text-white">Technical skills</h3>
+            </div>
+            <p class="text-[#aaa8c0] text-[0.96rem] mb-5">
+              Beginner-level knowledge and hands-on practice.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-[#1a1a2e] text-accentCyan border border-white/10 hover:border-accentCyan/50 transition-colors">Python</span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-[#1a1a2e] text-accentCyan border border-white/10 hover:border-accentCyan/50 transition-colors">Git</span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-[#1a1a2e] text-accentCyan border border-white/10 hover:border-accentCyan/50 transition-colors">GitHub</span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-[#1a1a2e] text-accentCyan border border-white/10 hover:border-accentCyan/50 transition-colors">CLI</span>
+            </div>
+          </article>
+
+          <!-- Creative Skills -->
+          <article class="spotlight-card rounded-2xl p-6 sm:p-7 reveal" style="transition-delay: 160ms;">
+            <div class="flex items-center gap-3 mb-3.5">
+              <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-accentCyan/15 border border-accentCyan/25 text-xl">🎨</span>
+              <h3 class="font-display text-xl font-semibold text-white">Creative skills</h3>
+            </div>
+            <p class="text-[#aaa8c0] text-[0.96rem] mb-5">
+              Exploring design, communication and creative work.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-[#1a1a2e] text-accentPurple border border-white/10 hover:border-accentPurple/50 transition-colors">Canva</span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-[#1a1a2e] text-accentPurple border border-white/10 hover:border-accentPurple/50 transition-colors">Communication</span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-[#1a1a2e] text-accentPurple border border-white/10 hover:border-accentPurple/50 transition-colors">Content Creation</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Projects -->
+    <section id="projects" class="py-16 sm:py-24 scroll-mt-16">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="reveal">
+          <div class="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-accentCyan mb-2.5">
+            03 / Projects
+          </div>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-5">
+            Some things I've built.
+          </h2>
+          <p class="text-[#aaa8c0] text-base sm:text-lg leading-relaxed max-w-2xl">
+            A few projects from my learning journey. Each one is an opportunity
+            to experiment, practise and understand something new.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-10">
+          <!-- Project 1: Swimming Website -->
+          <article class="spotlight-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal" style="transition-delay: 60ms;">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3.5">
+                <div class="flex items-center gap-3">
+                  <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-accentCyan/15 border border-accentCyan/25 text-xl">🏊</span>
+                  <h3 class="font-display text-xl font-semibold text-white">Swimming Website</h3>
+                </div>
+              </div>
+              <p class="text-[#aaa8c0] text-[0.96rem] leading-relaxed">
+                A web project related to swimming, created as part of my
+                exploration of website development.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-[#1a1a2e] text-accentCyan border border-white/10">HTML</span>
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-[#1a1a2e] text-accentCyan border border-white/10">Web Development</span>
+              </div>
+            </div>
+
+            <div class="pt-5 mt-6 border-t border-white/[0.07] flex flex-wrap items-center gap-4">
+              <a href="https://swimming-nu-teal.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-bold text-accentPurple hover:text-accentCyan transition-colors">
+                <span>View live project</span>
+                <span>↗</span>
+              </a>
+              <a href="https://github.com/buildwithdolphy/swimming" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#aaa8c0] hover:text-white transition-colors">
+                <span>GitHub repository</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 2: Embedding Systems -->
+          <article class="spotlight-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal" style="transition-delay: 120ms;">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3.5">
+                <div class="flex items-center gap-3">
+                  <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-accentPurple/15 border border-accentPurple/25 text-xl">🧠</span>
+                  <h3 class="font-display text-xl font-semibold text-white">Embedding Systems</h3>
+                </div>
+              </div>
+              <p class="text-[#aaa8c0] text-[0.96rem] leading-relaxed">
+                An exploration project focused on embedding systems and
+                presenting ideas through a web-based experience.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-[#1a1a2e] text-accentCyan border border-white/10">HTML</span>
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-[#1a1a2e] text-accentCyan border border-white/10">Technology</span>
+              </div>
+            </div>
+
+            <div class="pt-5 mt-6 border-t border-white/[0.07] flex flex-wrap items-center gap-4">
+              <a href="https://embedding-systems.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-bold text-accentPurple hover:text-accentCyan transition-colors">
+                <span>View live project</span>
+                <span>↗</span>
+              </a>
+              <a href="https://github.com/buildwithdolphy/embedding-systems" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#aaa8c0] hover:text-white transition-colors">
+                <span>GitHub repository</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 3: Python Mini Projects -->
+          <article class="spotlight-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal" style="transition-delay: 180ms;">
+            <div>
+              <div class="flex items-center gap-3 mb-3.5">
+                <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-accentCyan/15 border border-accentCyan/25 text-xl">🐍</span>
+                <h3 class="font-display text-xl font-semibold text-white">Python Mini Projects</h3>
+              </div>
+              <p class="text-[#aaa8c0] text-[0.96rem] leading-relaxed">
+                A collection of beginner-level Python practice and mini-project
+                work created while learning programming.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-[#1a1a2e] text-accentCyan border border-white/10">Python</span>
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-[#1a1a2e] text-accentCyan border border-white/10">Programming</span>
+              </div>
+            </div>
+
+            <div class="pt-5 mt-6 border-t border-white/[0.07]">
+              <a href="https://github.com/buildwithdolphy/python-mini-project" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-bold text-accentPurple hover:text-accentCyan transition-colors">
+                <span>View repository</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 4: More on GitHub -->
+          <article class="spotlight-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal" style="transition-delay: 240ms;">
+            <div>
+              <div class="flex items-center gap-3 mb-3.5">
+                <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-accentPurple/15 border border-accentPurple/25 text-xl">✨</span>
+                <h3 class="font-display text-xl font-semibold text-white">More on GitHub</h3>
+              </div>
+              <p class="text-[#aaa8c0] text-[0.96rem] leading-relaxed">
+                I'm continuously learning and adding to my work. Explore my
+                GitHub profile to see more experiments and repositories.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-[#1a1a2e] text-accentCyan border border-white/10">Learning in public</span>
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-[#1a1a2e] text-accentCyan border border-white/10">Open source</span>
+              </div>
+            </div>
+
+            <div class="pt-5 mt-6 border-t border-white/[0.07]">
+              <a href="https://github.com/buildwithdolphy" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-bold text-accentPurple hover:text-accentCyan transition-colors">
+                <span>Explore GitHub</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / Campus & Activities -->
+    <section id="experience" class="py-16 sm:py-24 scroll-mt-16">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="reveal">
+          <div class="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-accentCyan mb-2.5">
+            04 / Campus & activities
+          </div>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-5">
+            Learning beyond classrooms.
+          </h2>
+          <p class="text-[#aaa8c0] text-base sm:text-lg leading-relaxed max-w-2xl">
+            College is also about meeting people, trying new things and
+            becoming part of communities that inspire you.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-10">
+          <!-- AIRIS Club -->
+          <article class="spotlight-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal" style="transition-delay: 80ms;">
+            <div>
+              <div class="flex items-center gap-3 mb-3.5">
+                <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-accentPurple/15 border border-accentPurple/25 text-xl">🚀</span>
+                <h3 class="font-display text-xl font-semibold text-white">AIRIS Club</h3>
+              </div>
+              <p class="text-[#aaa8c0] text-[0.96rem] leading-relaxed">
+                A student club I'm part of, giving me opportunities to connect
+                with others and explore activities beyond academics.
+              </p>
+            </div>
+            <div class="mt-5">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-[#1a1a2e] text-accentCyan border border-white/10">Club Member</span>
+            </div>
+          </article>
+
+          <!-- Content Creation Club -->
+          <article class="spotlight-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal" style="transition-delay: 140ms;">
+            <div>
+              <div class="flex items-center gap-3 mb-3.5">
+                <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-accentCyan/15 border border-accentCyan/25 text-xl">📱</span>
+                <h3 class="font-display text-xl font-semibold text-white">Content Creation Club</h3>
+              </div>
+              <p class="text-[#aaa8c0] text-[0.96rem] leading-relaxed">
+                Exploring creativity, content and ways to communicate ideas
+                through digital platforms.
+              </p>
+            </div>
+            <div class="mt-5">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-[#1a1a2e] text-accentCyan border border-white/10">Content Creation</span>
+            </div>
+          </article>
+
+          <!-- Game On Night -->
+          <article class="spotlight-card rounded-2xl p-6 sm:p-7 md:col-span-2 flex flex-col justify-between reveal" style="transition-delay: 200ms;">
+            <div>
+              <div class="flex items-center gap-3 mb-3.5">
+                <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-accentPurple/15 border border-accentPurple/25 text-xl">🎮</span>
+                <h3 class="font-display text-xl font-semibold text-white">Game On Night: Imagine the Impossible</h3>
+              </div>
+              <p class="text-[#aaa8c0] text-[0.96rem] leading-relaxed max-w-3xl">
+                Participated in this event under the Google Student Ambassador
+                Program 2026 at Rishihood University on 20 November 2026.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-5">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-[#1a1a2e] text-accentCyan border border-white/10">Participation</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-[#1a1a2e] text-accentCyan border border-white/10">Campus Event</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / Beyond Technology -->
+    <section id="interests" class="py-16 sm:py-24 scroll-mt-16">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="reveal">
+          <div class="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-accentCyan mb-2.5">
+            05 / Beyond technology
+          </div>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-5">
+            Things I enjoy.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-10">
+          <!-- Swimming -->
+          <article class="spotlight-card rounded-2xl p-6 sm:p-7 reveal" style="transition-delay: 60ms;">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-accentCyan/15 border border-accentCyan/25 text-xl">🏊</span>
+              <h3 class="font-display text-xl font-semibold text-white">Swimming</h3>
+            </div>
+            <p class="text-[#aaa8c0] text-[0.96rem] leading-relaxed">
+              A hobby I enjoy outside my academic routine.
+            </p>
+          </article>
+
+          <!-- Fitness -->
+          <article class="spotlight-card rounded-2xl p-6 sm:p-7 reveal" style="transition-delay: 120ms;">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-accentPurple/15 border border-accentPurple/25 text-xl">💪</span>
+              <h3 class="font-display text-xl font-semibold text-white">Fitness</h3>
+            </div>
+            <p class="text-[#aaa8c0] text-[0.96rem] leading-relaxed">
+              I enjoy going to the gym and making time for fitness.
+            </p>
+          </article>
+
+          <!-- Exploring -->
+          <article class="spotlight-card rounded-2xl p-6 sm:p-7 reveal" style="transition-delay: 180ms;">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-accentCyan/15 border border-accentCyan/25 text-xl">🌍</span>
+              <h3 class="font-display text-xl font-semibold text-white">Exploring</h3>
+            </div>
+            <p class="text-[#aaa8c0] text-[0.96rem] leading-relaxed">
+              I love discovering new things, experiences and perspectives.
+            </p>
+          </article>
+
+          <!-- Collaborating -->
+          <article class="spotlight-card rounded-2xl p-6 sm:p-7 reveal" style="transition-delay: 240ms;">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-accentPurple/15 border border-accentPurple/25 text-xl">💬</span>
+              <h3 class="font-display text-xl font-semibold text-white">Collaborating</h3>
+            </div>
+            <p class="text-[#aaa8c0] text-[0.96rem] leading-relaxed">
+              Sharing ideas, working with people and learning together.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 / Let's Connect -->
+    <section id="contact" class="py-16 sm:py-24 scroll-mt-16">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-accentCyan mb-3 reveal">
+          06 / Let's connect
+        </div>
+
+        <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-accentPurple/[0.14] via-surface/90 to-accentCyan/[0.08] p-7 sm:p-12 backdrop-blur-xl reveal">
+          <!-- Subtle Decorative Glow -->
+          <div class="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full bg-accentPurple/20 blur-3xl"></div>
+          <div class="pointer-events-none absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-accentCyan/15 blur-3xl"></div>
+
+          <div class="relative z-10 max-w-2xl">
+            <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-4">
+              Have an idea? Let's talk.
+            </h2>
+            <p class="text-[#aaa8c0] text-base sm:text-lg leading-relaxed">
+              I'm always open to connecting with people, exchanging ideas,
+              collaborating and exploring interesting opportunities.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 mt-8">
+              <a href="mailto:dolphyaggarwal110@gmail.com" class="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base bg-gradient-to-r from-accentPurple to-accentCyan text-[#0b0b14] shadow-lg shadow-accentPurple/20 hover:-translate-y-0.5 transition-all duration-200">
+                <span>Email me</span>
+                <span class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+              </a>
+
+              <a href="https://github.com/buildwithdolphy" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base bg-white/[0.05] border border-white/15 text-[#f5f3ff] hover:bg-white/[0.1] hover:border-accentPurple/50 hover:-translate-y-0.5 transition-all duration-200">
+                <span>GitHub</span>
+                <span>↗</span>
+              </a>
+            </div>
+
+            <!-- Email Display & Quick Copy Pill -->
+            <div class="mt-7 inline-flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-xl bg-obsidian/60 border border-white/10">
+              <span class="font-mono text-sm text-[#aaa8c0] select-all" id="email-text">dolphyaggarwal110@gmail.com</span>
+              <button type="button" id="copy-email-btn" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-white/[0.06] text-accentCyan hover:bg-accentCyan/15 border border-white/10 transition-colors cursor-pointer" title="Copy email address">
+                <svg id="copy-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                </svg>
+                <span id="copy-label">Copy</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/[0.08] py-8 mt-8">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#aaa8c0]">
+      <p>Made with curiosity by Dolphy · 2026</p>
+      <a href="#home" class="inline-flex items-center gap-1.5 text-xs font-mono text-[#aaa8c0] hover:text-accentCyan transition-colors">
+        <span>Back to top</span>
+        <span>↑</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Mobile Navigation Drawer Toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleMobileMenu() {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', !isHidden);
+        iconOpen.classList.toggle('hidden', isHidden);
+        iconClose.classList.toggle('hidden', !isHidden);
+        mobileBtn.setAttribute('aria-expanded', String(isHidden));
+      }
+
+      if (mobileBtn) {
+        mobileBtn.addEventListener('click', toggleMobileMenu);
+      }
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // 2. Mouse-Tracking Spotlight Glow on Cards
+      const cards = document.querySelectorAll('.spotlight-card');
+      cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
+        });
+      });
+
+      // 3. Scroll Reveal Animation via IntersectionObserver
+      const revealElements = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -30px 0px'
+      });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+
+      // 4. Scroll Progress Bar & Active Section Scroll-Spy
+      const progressBar = document.getElementById('scroll-progress');
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      function handleScroll() {
+        // Update top reading progress bar
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        if (progressBar) {
+          progressBar.style.width = `${scrollPercent}%`;
+        }
+
+        // Highlight active section in navbar
+        let currentId = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop - 160;
+          if (scrollTop >= sectionTop) {
+            currentId = section.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (currentId && link.getAttribute('href') === `#${currentId}`) {
+            link.classList.add('active');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // 5. One-Click Email Copy with Fallback
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyLabel = document.getElementById('copy-label');
+      const emailStr = 'dolphyaggarwal110@gmail.com';
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          try {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = emailStr;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            copyLabel.textContent = 'Copied!';
+            copyBtn.classList.add('text-emerald-300', 'border-emerald-400/40');
+            setTimeout(() => {
+              copyLabel.textContent = 'Copy';
+              copyBtn.classList.remove('text-emerald-300', 'border-emerald-400/40');
+            }, 2000);
+          } catch (err) {
+            copyLabel.textContent = 'Copied';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
